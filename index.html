@@ -243,15 +243,12 @@
 <script>
 const sonChantier = new Audio('/media/chantier-RCC.mp3');
 
-function lancerSonChantier() {
+document.addEventListener('pointerdown', function() {
   sonChantier.currentTime = 0;
   sonChantier.play().catch(function() {
     console.log("Lecture impossible");
   });
-}
-
-document.getElementById('bulle-chantier').addEventListener('touchstart', lancerSonChantier);
-document.getElementById('bulle-chantier').addEventListener('click', lancerSonChantier);
+}, { once: true });
 </script>
 <section class="hero" style="padding:0; margin:0 auto 20px; max-width:1200px; position:relative;">
   <img
