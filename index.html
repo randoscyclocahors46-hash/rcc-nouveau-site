@@ -240,16 +240,7 @@
   </div>
 </div>
 
-<script>
-const sonChantier = new Audio('/media/chantier-RCC.mp3');
 
-document.addEventListener('pointerdown', function() {
-  sonChantier.currentTime = 0;
-  sonChantier.play().catch(function() {
-    console.log("Lecture impossible");
-  });
-}, { once: true });
-</script>
 <section class="hero" style="padding:0; margin:0 auto 20px; max-width:1200px; position:relative;">
   <img
     src="/media/Portail%20des%20Randonn%C3%A9es%20de%20Cahors.png"
