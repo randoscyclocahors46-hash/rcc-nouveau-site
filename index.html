@@ -245,10 +245,10 @@ const bulleChantier = document.getElementById('bulle-chantier');
 const sonChantier = new Audio('/media/chantier-RCC.mp3');
 
 if (bulleChantier) {
-  bulleChantier.addEventListener('click', function() {
-    sonChantier.pause();
-    sonChantier.currentTime = 0;
-    sonChantier.play();
+  window.addEventListener('load', function() {
+    sonChantier.play().catch(function() {
+      console.log("Lecture automatique bloquée par le navigateur");
+    });
   });
 }
 </script>
