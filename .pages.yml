@@ -155,8 +155,19 @@ content:
         type: image
         options:
           multiple: true
+      - name: videos
+        label: Vidéos de l'album
+        type: file
+        options:
+          multiple: true
+          extensions: [mp4]
+      - name: musiques
+        label: Musiques de l'album
+        type: file
+        options:
+          multiple: true
+          extensions: [mp3]
           
-
   - name: festivites
     label: Activités et festivités RCC
     type: collection
