@@ -239,6 +239,16 @@
     On pédale, on marche… et on améliore tout ça ! 🚴‍♂️😄
   </div>
 </div>
+  
+<script>
+const sonChantier = new Audio('/media/chantier-RCC.mp3');
+
+document.getElementById('bulle-chantier').addEventListener('click', function() {
+  sonChantier.currentTime = 0;
+  sonChantier.play();
+});
+</script>
+
 
 
 <section class="hero" style="padding:0; margin:0 auto 20px; max-width:1200px; position:relative;">
