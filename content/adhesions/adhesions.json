@@ -4,7 +4,11 @@
   "documents": [
     {
       "titre": "Bulletin d’adhésion 2027",
-      "fichier": "https://raw.githubusercontent.com/randoscyclocahors46-hash/rcc-nouveau-site/main/Bulletin_adhesion_Randos_Cyclo_Cahors_2027.pdf"
+      "fichier": ""
+    },
+    {
+      "titre": "Questionnaire Santé",
+      "fichier": "C:\\fakepath\\cerfa-15699-01-renouvellement-de-licence-dune-federation-sportive-questionnaire-de-sante-qs-sport-3.pdf"
     }
   ]
 }
