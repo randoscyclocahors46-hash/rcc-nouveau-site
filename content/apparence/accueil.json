@@ -4,8 +4,8 @@
   "couleur": "#008040",
   "ambiance": "nature",
   "presentation": "Bienvenue au RCC ! Retrouvons-nous pour marcher, pédaler, découvrir de beaux paysages et partager de bons moments dans la convivialité.",
-  "association": "",
-  "randonnee": "",
-  "cyclotourisme": "",
+  "association": "Randos-cyclo-Cahors est une association loi 1901.\n\nElle regroupe deux activités : la randonnée pédestre et le cyclotourisme-VTT.",
+  "randonnee": "Parcourir les chemins du Lot et de ses environs, à la découverte de nouveaux paysages en toutes saisons.",
+  "cyclotourisme": "Parcourir les routes du Lot en cyclotourisme ou en VTT. Les vélos à assistance électrique sont acceptés.",
   "image_accueil": "/media/Randonnée et vélo surplombant Cahors.png"
 }
