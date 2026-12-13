@@ -1109,29 +1109,38 @@ fetch('https://api.github.com/repos/randoscyclocahors46-hash/rcc-nouveau-site/co
     if (!liste) return;
     liste.textContent = '';
 
-    const documents = fichiers.filter(fichier =>
-      fichier.name.endsWith('.json')
+    const fichierJSON = fichiers.find(fichier =>
+      fichier.name === 'ordre-du-jour-assemblee-generale-2026.json'
     );
 
-    if (documents.length === 0) {
+    if (!fichierJSON) {
       liste.textContent = 'Aucun document disponible pour le moment.';
       return;
     }
 
-    return Promise.all(documents.map(fichier =>
-      fetch(fichier.download_url).then(reponse => reponse.json())
-    )).then(resultats => {
-      resultats.forEach(documentAg => {
-        if (!documentAg.fichier) return;
-        const lien = document.createElement('a');
-        lien.textContent = '📄 ' + documentAg.titre;
-        lien.href = documentAg.fichier;
-        lien.target = '_blank';
-        lien.style.display = 'block';
-        lien.style.margin = '12px 0';
-        liste.appendChild(lien);
-    });
-   })
+    return fetch(fichierJSON.download_url)
+      .then(reponse => reponse.json())
+      .then(donnees => {
+        const documents = Array.isArray(donnees.documents)
+          ? donnees.documents
+          : [{ titre: donnees.titre, fichier: donnees.fichier }];
+
+        documents.forEach(doc => {
+          if (!doc.fichier) return;
+
+          const lien = document.createElement('a');
+          lien.textContent = '📄 ' + (doc.titre || 'Consulter le document');
+          lien.href = doc.fichier;
+          lien.target = '_blank';
+          lien.style.display = 'block';
+          lien.style.margin = '12px 0';
+          liste.appendChild(lien);
+        });
+
+        if (!liste.children.length) {
+          liste.textContent = 'Aucun document disponible pour le moment.';
+        }
+      });
   })
   .catch(erreur => {
     const liste = document.getElementById('documents-ag2026');
