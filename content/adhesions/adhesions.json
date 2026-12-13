@@ -1,0 +1,10 @@
+{
+  "titre": "Adhésion au club",
+  "presentation": "Vous souhaitez rejoindre le club ? Retrouvez ici les informations d’adhésion.",
+  "documents": [
+    {
+      "titre": "Bulletin d’adhésion 2027",
+      "fichier": "https://raw.githubusercontent.com/randoscyclocahors46-hash/rcc-nouveau-site/main/Bulletin_adhesion_Randos_Cyclo_Cahors_2027.pdf"
+    }
+  ]
+}
