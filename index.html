@@ -342,21 +342,14 @@ style="position:absolute; left:70%; top:25%; width:14%; height:60%;"></a>
 <div id="medias-accueil-voeux"></div>
   </details>
 
-  <details style="padding:15px; border-bottom:1px solid #ddd;">
-    <summary>📰 Presse</summary>
-    <p>Retrouvez ici les articles de presse concernant le RCC.</p>
-  </details>
+ 
+<details style="padding:15px; border-bottom:1px solid #ddd;">
+  <summary>📝 Adhésion au club</summary>
+  <div id="documents-adhesions">
+    <p>Chargement des informations d'adhésion...</p>
+  </div>
+</details>
 
-  <details style="padding:15px; border-bottom:1px solid #ddd;">
-    <summary>📝 Adhésion au club</summary>
-    <p>Vous souhaitez rejoindre le club ? Retrouvez ici les informations d’adhésion.</p>
-    <p><a href="https://raw.githubusercontent.com/randoscyclocahors46-hash/rcc-nouveau-site/main/Bulletin_adhesion_Randos_Cyclo_Cahors_2027.pdf" target="_blank" rel="noopener">📄 Télécharger le bulletin d’adhésion 2027</a></p>
-  </details>
-
-  <details style="padding:15px; border-bottom:1px solid #ddd;">
-    <summary>📞 Contacts</summary>
-    <p>Retrouvez ici les contacts des sections Randonnées et VTT / VTC / VAE.</p>
-  </details>
 
 </section>
 
@@ -1563,6 +1556,60 @@ fetch('https://raw.githubusercontent.com/randoscyclocahors46-hash/rcc-nouveau-si
     });
   })
   .catch(erreur => console.log('Erreur de chargement des médias :', erreur));
+</script>
+
+<script>
+async function chargerAdhesions() {
+  const zone = document.getElementById("documents-adhesions");
+  if (!zone) return;
+
+  try {
+    const reponse = await fetch(
+      "https://rcc-admin-api.randoscyclocahors46.workers.dev/api/adhesions"
+    );
+
+    if (!reponse.ok) {
+      throw new Error("Impossible de charger les adhésions.");
+    }
+
+    const resultat = await reponse.json();
+    const infos = resultat.contenu || {};
+
+    zone.textContent = "";
+
+    if (infos.presentation) {
+      const texte = document.createElement("p");
+      texte.textContent = infos.presentation;
+      zone.appendChild(texte);
+    }
+
+    if (Array.isArray(infos.documents)) {
+      infos.documents.forEach(doc => {
+        if (!doc.fichier) return;
+
+        const lien = document.createElement("p");
+        const a = document.createElement("a");
+        a.href = doc.fichier;
+        a.target = "_blank";
+        a.rel = "noopener";
+        a.textContent = "📄 " + (doc.titre || "Télécharger le document");
+
+        lien.appendChild(a);
+        zone.appendChild(lien);
+      });
+    }
+
+    if (!zone.children.length) {
+      zone.textContent = "Aucun document d'adhésion disponible.";
+    }
+
+  } catch (erreur) {
+    zone.textContent = "Les informations d'adhésion sont momentanément indisponibles.";
+    console.error(erreur);
+  }
+}
+
+chargerAdhesions();
 </script>
   
 </body>
