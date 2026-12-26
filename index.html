@@ -1053,6 +1053,70 @@ if (planning.documents && planning.documents.length > 0) {
     }
     console.log(erreur);
   });
+  
+// ======================================
+// PLANNING PARTICIPATIF DES ANIMATEURS
+// ======================================
+
+async function chargerPlanningAnimateurs() {
+  const zone = document.getElementById("planning-animateurs");
+  if (!zone) return;
+
+  const adresseAPI =
+    "https://rcc-admin-api.randoscyclocahors46.workers.dev/api/planning-animateurs";
+
+  zone.textContent = "Chargement du planning...";
+
+  try {
+    const reponse = await fetch(adresseAPI);
+    const donnees = await reponse.json();
+
+    if (!reponse.ok || !donnees.succes) {
+      throw new Error("Impossible de charger le planning.");
+    }
+
+    zone.innerHTML = "";
+
+    if (!donnees.sorties || donnees.sorties.length === 0) {
+      zone.textContent = "Aucune randonnée proposée pour le moment.";
+      return;
+    }
+
+    donnees.sorties.forEach(sortie => {
+      const fiche = document.createElement("div");
+
+      fiche.style.cssText =
+        "background:#f4f7ef; border:1px solid #cbd8c3; border-radius:12px; padding:15px; margin:12px 0;";
+
+      const date = sortie.date_sortie.split("-").reverse().join("/");
+
+      const informations = document.createElement("div");
+      informations.style.cssText = "line-height:1.8;";
+
+      const titre = document.createElement("strong");
+      titre.textContent = "📅 " + date;
+      informations.appendChild(titre);
+
+      const details = document.createElement("p");
+      details.textContent =
+        "📍 Départ : " + sortie.lieu_depart +
+        " | 🚶 " + sortie.kilometres + " km" +
+        " | Animateur : " + sortie.animateur +
+        " | Tél. : " + sortie.telephone;
+
+      informations.appendChild(details);
+      fiche.appendChild(informations);
+      zone.appendChild(fiche);
+    });
+
+  } catch (erreur) {
+    zone.textContent = "Le planning ne peut pas être chargé pour le moment.";
+    console.log(erreur);
+  }
+}
+
+chargerPlanningAnimateurs();
+
   fetch('https://api.github.com/repos/randoscyclocahors46-hash/rcc-nouveau-site/contents/content/animateurs')
   .then(reponse => {
     if (!reponse.ok) throw new Error('Impossible de charger les animateurs');
