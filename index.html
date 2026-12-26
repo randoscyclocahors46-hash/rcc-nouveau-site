@@ -1193,6 +1193,7 @@ donnees.sorties.forEach(sortie => {
   const titre = document.createElement("strong");
   titre.textContent = "📅 " + date;
   informations.appendChild(titre);
+  details.style.color = "#17365D";
 
   const details = document.createElement("p");
   details.textContent =
@@ -1200,6 +1201,7 @@ donnees.sorties.forEach(sortie => {
     " | 🚶 " + sortie.kilometres + " km" +
     " | Animateur : " + sortie.animateur +
     " | Tél. : " + sortie.telephone;
+  details.style.color = "#17365D";
 
   informations.appendChild(details);
   fiche.appendChild(informations);
