@@ -387,6 +387,38 @@ style="position:absolute; left:70%; top:25%; width:14%; height:60%;"></a>
 <div id="planning-animateurs">
   Chargement du planning des animateurs...
 </div>
+
+<div id="formulaire-planning" style="background:#f3f0e5; border:1px solid #c8d5bd; border-radius:12px; padding:20px; margin:20px 0;">
+  <h3 style="color:#315b38;">📝 Proposer une randonnée</h3>
+
+  <p>Date de la randonnée :</p>
+  <input type="date" id="nouvelle-date">
+
+  <p>Lieu de départ :</p>
+  <input type="text" id="nouveau-lieu" placeholder="Exemple : Cahors">
+
+  <p>Distance en kilomètres :</p>
+  <input type="number" id="nouveaux-km" min="1" max="200" step="0.5" placeholder="Exemple : 12">
+
+  <p>Nom de l'animateur :</p>
+  <input type="text" id="nouvel-animateur" placeholder="Votre nom">
+
+  <p>Téléphone :</p>
+  <input type="tel" id="nouveau-telephone" placeholder="Votre numéro">
+
+  <p>Votre code personnel à 6 chiffres :</p>
+  <input type="password" id="nouveau-code" inputmode="numeric" maxlength="6" placeholder="6 chiffres">
+
+  <p style="font-size:13px;color:#647568;">
+    Conservez ce code : il vous permettra de modifier ou supprimer votre proposition.
+  </p>
+
+  <button type="button" onclick="proposerRandonnee()" style="background:#397449;color:white;padding:12px 20px;border:0;border-radius:8px;cursor:pointer;">
+    Enregistrer ma randonnée
+  </button>
+
+  <p id="message-planning"></p>
+</div>
   
 <h3 style="font-family:Georgia,serif; color:#397449; font-size:23px; margin-top:35px;">
   👥 Nos animateurs
@@ -1058,6 +1090,67 @@ if (planning.documents && planning.documents.length > 0) {
 // PLANNING PARTICIPATIF DES ANIMATEURS
 // ======================================
 
+async function proposerRandonnee() {
+  const message = document.getElementById("message-planning");
+
+  const date = document.getElementById("nouvelle-date").value;
+  const lieu = document.getElementById("nouveau-lieu").value.trim();
+  const kilometres = document.getElementById("nouveaux-km").value;
+  const animateur = document.getElementById("nouvel-animateur").value.trim();
+  const telephone = document.getElementById("nouveau-telephone").value.trim();
+  const code = document.getElementById("nouveau-code").value.trim();
+
+  if (!date || !lieu || !kilometres || !animateur || !telephone || !/^\d{6}$/.test(code)) {
+    message.textContent = "Merci de remplir tous les champs et de saisir un code de 6 chiffres.";
+    message.style.color = "#b00020";
+    return;
+  }
+
+  message.textContent = "Enregistrement en cours...";
+  message.style.color = "#315b38";
+
+  try {
+    const reponse = await fetch(
+      "https://rcc-admin-api.randoscyclocahors46.workers.dev/api/planning-animateurs",
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          action: "creer",
+          date_sortie: date,
+          lieu_depart: lieu,
+          kilometres: kilometres,
+          animateur: animateur,
+          telephone: telephone,
+          code: code
+        })
+      }
+    );
+
+    const resultat = await reponse.json();
+
+    if (!reponse.ok || !resultat.succes) {
+      throw new Error(resultat.erreur || "Erreur lors de l'enregistrement.");
+    }
+
+    message.textContent = "Votre randonnée a bien été enregistrée !";
+    message.style.color = "#397449";
+
+    document.getElementById("nouvelle-date").value = "";
+    document.getElementById("nouveau-lieu").value = "";
+    document.getElementById("nouveaux-km").value = "";
+    document.getElementById("nouvel-animateur").value = "";
+    document.getElementById("nouveau-telephone").value = "";
+    document.getElementById("nouveau-code").value = "";
+
+    await chargerPlanningAnimateurs();
+
+  } catch (erreur) {
+    message.textContent = erreur.message;
+    message.style.color = "#b00020";
+  }
+}
+  
 async function chargerPlanningAnimateurs() {
   const zone = document.getElementById("planning-animateurs");
   if (!zone) return;
