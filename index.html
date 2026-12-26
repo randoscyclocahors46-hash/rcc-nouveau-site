@@ -1090,6 +1090,7 @@ if (planning.documents && planning.documents.length > 0) {
 // PLANNING PARTICIPATIF DES ANIMATEURS
 // ======================================
 
+  let sortieEnModification = null;
 async function proposerRandonnee() {
   const message = document.getElementById("message-planning");
 
@@ -1116,7 +1117,8 @@ async function proposerRandonnee() {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          action: "creer",
+          action: sortieEnModification ? "modifier" : "creer",
+          id: sortieEnModification,
           date_sortie: date,
           lieu_depart: lieu,
           kilometres: kilometres,
@@ -1135,6 +1137,7 @@ async function proposerRandonnee() {
 
     message.textContent = "Votre randonnée a bien été enregistrée !";
     message.style.color = "#397449";
+    sortieEnModification = null;
 
     document.getElementById("nouvelle-date").value = "";
     document.getElementById("nouveau-lieu").value = "";
@@ -1175,34 +1178,114 @@ async function chargerPlanningAnimateurs() {
 zone.style.cssText = "background:#f3f0e5; color:#315b38; padding:18px; border:1px solid #c8d5bd; border-radius:12px; font-weight:bold; margin:15px 0;";
 return;
     }
+    
+donnees.sorties.forEach(sortie => {
+  const fiche = document.createElement("div");
 
-    donnees.sorties.forEach(sortie => {
-      const fiche = document.createElement("div");
+  fiche.style.cssText =
+    "background:#f4f7ef; border:1px solid #cbd8c3; border-radius:12px; padding:15px; margin:12px 0;";
 
-      fiche.style.cssText =
-        "background:#f4f7ef; border:1px solid #cbd8c3; border-radius:12px; padding:15px; margin:12px 0;";
+  const date = sortie.date_sortie.split("-").reverse().join("/");
 
-      const date = sortie.date_sortie.split("-").reverse().join("/");
+  const informations = document.createElement("div");
+  informations.style.cssText = "line-height:1.8;";
 
-      const informations = document.createElement("div");
-      informations.style.cssText = "line-height:1.8;";
+  const titre = document.createElement("strong");
+  titre.textContent = "📅 " + date;
+  informations.appendChild(titre);
 
-      const titre = document.createElement("strong");
-      titre.textContent = "📅 " + date;
-      informations.appendChild(titre);
+  const details = document.createElement("p");
+  details.textContent =
+    "📍 Départ : " + sortie.lieu_depart +
+    " | 🚶 " + sortie.kilometres + " km" +
+    " | Animateur : " + sortie.animateur +
+    " | Tél. : " + sortie.telephone;
 
-      const details = document.createElement("p");
-      details.textContent =
-        "📍 Départ : " + sortie.lieu_depart +
-        " | 🚶 " + sortie.kilometres + " km" +
-        " | Animateur : " + sortie.animateur +
-        " | Tél. : " + sortie.telephone;
+  informations.appendChild(details);
+  fiche.appendChild(informations);
 
-      informations.appendChild(details);
-      fiche.appendChild(informations);
-      zone.appendChild(fiche);
+  // Bouton MODIFIER
+  const boutonModifier = document.createElement("button");
+  boutonModifier.textContent = "✏️ Modifier";
+  boutonModifier.style.cssText =
+    "background:#800020;color:white;padding:10px 15px;border:0;border-radius:7px;margin:5px;cursor:pointer;";
+
+  boutonModifier.addEventListener("click", () => {
+    const code = prompt("Saisissez votre code personnel à 6 chiffres :");
+
+    if (!code || !/^\d{6}$/.test(code)) {
+      alert("Code incorrect : saisissez 6 chiffres.");
+      return;
+    }
+
+    sortieEnModification = sortie.id;
+
+    document.getElementById("nouvelle-date").value = sortie.date_sortie;
+    document.getElementById("nouveau-lieu").value = sortie.lieu_depart;
+    document.getElementById("nouveaux-km").value = sortie.kilometres;
+    document.getElementById("nouvel-animateur").value = sortie.animateur;
+    document.getElementById("nouveau-telephone").value = sortie.telephone;
+    document.getElementById("nouveau-code").value = code;
+
+    document.getElementById("message-planning").textContent =
+      "Modifiez les informations puis cliquez sur Enregistrer ma randonnée.";
+
+    document.getElementById("formulaire-planning").scrollIntoView({
+      behavior: "smooth"
     });
+  });
 
+  // Bouton SUPPRIMER
+  const boutonSupprimer = document.createElement("button");
+  boutonSupprimer.textContent = "🗑️ Supprimer";
+  boutonSupprimer.style.cssText =
+   "background:#800020;color:white;padding:10px 15px;border:0;border-radius:7px;margin:5px;cursor:pointer;";
+
+  boutonSupprimer.addEventListener("click", async () => {
+    if (!confirm("Voulez-vous vraiment supprimer cette randonnée ?")) {
+      return;
+    }
+
+    const code = prompt("Saisissez votre code personnel à 6 chiffres :");
+
+    if (!code || !/^\d{6}$/.test(code)) {
+      alert("Code incorrect : saisissez 6 chiffres.");
+      return;
+    }
+
+    try {
+      const reponse = await fetch(
+        "https://rcc-admin-api.randoscyclocahors46.workers.dev/api/planning-animateurs",
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            action: "supprimer",
+            id: sortie.id,
+            code: code
+          })
+        }
+      );
+
+      const resultat = await reponse.json();
+
+      if (!reponse.ok || !resultat.succes) {
+        throw new Error(resultat.erreur || "Suppression impossible.");
+      }
+
+      alert("Randonnée supprimée.");
+      await chargerPlanningAnimateurs();
+
+    } catch (erreur) {
+      alert(erreur.message);
+    }
+  });
+
+  fiche.appendChild(boutonModifier);
+  fiche.appendChild(boutonSupprimer);
+  zone.appendChild(fiche);
+});
+    
   } catch (erreur) {
     zone.textContent = "Le planning ne peut pas être chargé pour le moment.";
     console.log(erreur);
