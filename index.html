@@ -1079,7 +1079,8 @@ async function chargerPlanningAnimateurs() {
 
     if (!donnees.sorties || donnees.sorties.length === 0) {
       zone.textContent = "Aucune randonnée proposée pour le moment.";
-      return;
+zone.style.cssText = "background:#f3f0e5; color:#315b38; padding:18px; border:1px solid #c8d5bd; border-radius:12px; font-weight:bold; margin:15px 0;";
+return;
     }
 
     donnees.sorties.forEach(sortie => {
