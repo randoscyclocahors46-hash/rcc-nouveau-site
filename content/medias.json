@@ -1,12 +1,5 @@
 [
   {
-    "titre": "presentation",
-    "porte": "accueil",
-    "type_media": "video",
-    "emplacement": "Vœux du président, sous la présentation de l'accueil.",
-    "lien": "https://youtu.be/rPyULi5cZ1Q"
-  },
-  {
     "titre": "Voeux du président",
     "porte": "accueil",
     "type_media": "video",
