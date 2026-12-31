@@ -1371,6 +1371,11 @@ fetch('https://api.github.com/repos/randoscyclocahors46-hash/rcc-nouveau-site/co
     return fetch(fichierJSON.download_url)
       .then(reponse => reponse.json())
       .then(donnees => {
+      const dateLieu = document.getElementById('texte-ag-date-lieu');
+      if (dateLieu) dateLieu.textContent = donnees.date_lieu || '';
+
+        const repasSoiree = document.getElementById('texte-ag-repas-soiree');
+        if (repasSoiree) repasSoiree.textContent = donnees.repas_soiree || '';
         const documents = Array.isArray(donnees.documents)
           ? donnees.documents
           : [{ titre: donnees.titre, fichier: donnees.fichier }];
