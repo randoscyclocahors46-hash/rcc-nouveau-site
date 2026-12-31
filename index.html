@@ -1684,8 +1684,9 @@ section.scrollIntoView({ behavior: 'smooth', block: 'start' });
 function ouvrirLienDirect() {
   const hash = window.location.hash;
     if (hash === '#randonnees') {
-    document.querySelector('.hero').style.display = 'none';
-  }
+  const portail = document.querySelector('.hero');
+  if (portail) portail.style.display = 'none';
+}
   console.log("Lien reçu :", hash);
   
     if (hash === '#ag2026' || hash === '#conseil-administration' || hash === '#randonnees') {
@@ -1716,8 +1717,9 @@ function ouvrirLienDirect() {
 
   setTimeout(function() {
     rubrique.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  }, 300);
+    }, 300);
   }
+}
 }
 
 window.addEventListener('load', function() {
