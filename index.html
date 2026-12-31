@@ -954,8 +954,8 @@ fetch('https://api.github.com/repos/randoscyclocahors46-hash/rcc-nouveau-site/co
     if (!liste) return;
     liste.textContent = '';
 
-    const documents = fichiers.filter(fichier =>
-  fichier.name === 'conseil-administration.json'
+   const documents = fichiers.filter(fichier =>
+  fichier.name.endsWith('.json')
 );
 
     if (documents.length === 0) {
