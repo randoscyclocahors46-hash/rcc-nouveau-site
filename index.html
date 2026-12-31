@@ -1900,7 +1900,15 @@ async function chargerAdhesions() {
 }
 
 chargerAdhesions();
+// Musique d'ambiance du portail RCC
+const musiqueRCC = new Audio("/media/geoffharvey-the-harvest-184389.mp3");
 
+musiqueRCC.loop = true;
+musiqueRCC.volume = 0.18;
+
+document.addEventListener("click", function demarrerMusique() {
+  musiqueRCC.play().catch(() => {});
+}, { once: true });
 </script>
   
 </body>
