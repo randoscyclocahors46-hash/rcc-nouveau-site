@@ -1683,6 +1683,9 @@ section.scrollIntoView({ behavior: 'smooth', block: 'start' });
 <script>
 function ouvrirLienDirect() {
   const hash = window.location.hash;
+    if (hash === '#randonnees') {
+    document.querySelector('.hero').style.display = 'none';
+  }
   console.log("Lien reçu :", hash);
   
     if (hash === '#ag2026' || hash === '#conseil-administration' || hash === '#randonnees') {
