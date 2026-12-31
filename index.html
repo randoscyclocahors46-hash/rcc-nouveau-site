@@ -1684,32 +1684,36 @@ section.scrollIntoView({ behavior: 'smooth', block: 'start' });
 function ouvrirLienDirect() {
   const hash = window.location.hash;
   console.log("Lien reçu :", hash);
-
-  if (hash === '#ag2026' || hash === '#conseil-administration') {
+  
+    if (hash === '#ag2026' || hash === '#conseil-administration' || hash === '#randonnees') {
     const accueil = document.getElementById('accueil');
     const rubrique = document.getElementById(hash.substring(1));
     console.log("Rubrique trouvée :", rubrique);
 
-    if (accueil && rubrique) {
-      document.querySelectorAll('section[id]').forEach(function(s) {
-        s.hidden = true;
-        s.style.display = '';
-      });
+  if (accueil && rubrique) {
+  document.querySelectorAll('section[id]').forEach(function(s) {
+    s.hidden = true;
+    s.style.display = '';
+  });
 
-      accueil.hidden = false;
-      accueil.style.display = 'block';
+  if (hash === '#randonnees') {
+    rubrique.hidden = false;
+    rubrique.style.display = 'block';
+  } else {
+    accueil.hidden = false;
+    accueil.style.display = 'block';
 
-      accueil.querySelectorAll('details').forEach(function(d) {
-        d.open = false;
-      });
+    accueil.querySelectorAll('details').forEach(function(d) {
+      d.open = false;
+    });
 
-      rubrique.setAttribute('open', '');
-      console.log("Rubrique ouverte :", rubrique.open);
+           rubrique.setAttribute('open', '');
+    console.log("Rubrique ouverte :", rubrique.open);
+  }
 
-      setTimeout(function() {
-        rubrique.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }, 300);
-    }
+  setTimeout(function() {
+    rubrique.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, 300);
   }
 }
 
