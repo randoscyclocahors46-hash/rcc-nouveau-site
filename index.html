@@ -955,8 +955,8 @@ fetch('https://api.github.com/repos/randoscyclocahors46-hash/rcc-nouveau-site/co
     liste.textContent = '';
 
     const documents = fichiers.filter(fichier =>
-      fichier.name.endsWith('.json')
-    );
+  fichier.name === 'conseil-administration.json'
+);
 
     if (documents.length === 0) {
       liste.textContent = 'Aucun planning disponible pour le moment.';
