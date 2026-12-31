@@ -1420,15 +1420,19 @@ fetch('https://api.github.com/repos/randoscyclocahors46-hash/rcc-nouveau-site/co
       fetch(fichier.download_url).then(reponse => reponse.json())
     )).then(resultats => {
       resultats.forEach(documentConseil => {
-        if (!documentConseil.fichier) return;
-        const lien = document.createElement('a');
-        lien.textContent = '📄 ' + documentConseil.titre;
-        lien.href = documentConseil.fichier;
-        lien.target = '_blank';
-        lien.style.display = 'block';
-        lien.style.margin = '12px 0';
-        liste.appendChild(lien);
-      });
+  if (!Array.isArray(documentConseil.documents)) return;
+
+  documentConseil.documents.forEach(piece => {
+    if (!piece.fichier) return;
+    const lien = document.createElement('a');
+    lien.textContent = '📄 ' + piece.titre;
+    lien.href = piece.fichier;
+    lien.target = '_blank';
+    lien.style.display = 'block';
+    lien.style.margin = '12px 0';
+ liste.appendChild(lien);
+  });
+});
     });
   })
   .catch(erreur => {
